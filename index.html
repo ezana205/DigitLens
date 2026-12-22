@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitLens | Machine Learning Lab</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">Digit<span>Lens.</span></a>
+
+        <nav>
+            <a href="#recognizer">Recognizer</a>
+            <a href="#laboratory">Technology</a>
+            <a href="#evaluation">Evaluation</a>
+        </nav>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            ML PROJECT
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">INTERACTIVE MACHINE LEARNING EXPERIMENT</p>
+
+            <h1>Can a machine<br>understand your <span>handwriting?</span></h1>
+
+            <p class="hero-description">
+                Draw a digit. Watch a neural network analyze it.
+                Explore how machine learning turns pixels into predictions.
+            </p>
+
+            <a href="#recognizer" class="primary-button">
+                Try the recognizer <span>↓</span>
+            </a>
+        </section>
+
+        <section class="recognizer section" id="recognizer">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / LIVE EXPERIMENT</p>
+                    <h2>Draw a digit</h2>
+                    <p>Write any number between 0 and 9 inside the canvas.</p>
+                </div>
+
+                <div class="model-status" id="modelStatus">
+                    Loading model...
+                </div>
+            </div>
+
+            <div class="recognizer-grid">
+
+                <div class="drawing-panel panel">
+                    <div class="panel-heading">
+                        <span>YOUR CANVAS</span>
+                        <span>28 × 28 INPUT</span>
+                    </div>
+
+                    <div class="canvas-container">
+                        <canvas id="drawingCanvas"
+                            width="280"
+                            height="280">
+                        </canvas>
+                    </div>
+
+                    <div class="canvas-controls">
+                        <button id="clearButton" class="secondary-button">
+                            Clear
+                        </button>
+
+                        <button id="predictButton" class="primary-button" disabled>
+                            Recognize digit →
+                        </button>
+                    </div>
+
+                    <p class="helper-text">
+                        Use your mouse or touchscreen to draw.
+                    </p>
+                </div>
+
+                <div class="prediction-panel panel">
+
+                    <div class="panel-heading">
+                        <span>MODEL PREDICTION</span>
+                        <span>OUTPUT</span>
+                    </div>
+
+                    <div class="prediction-result">
+                        <div class="predicted-digit" id="predictedDigit">?</div>
+
+                        <div>
+                            <p class="result-label">PREDICTED NUMBER</p>
+                            <h3 id="predictionText">Waiting for input</h3>
+                            <p id="confidenceText">Confidence: --</p>
+                        </div>
+                    </div>
+
+                    <div class="probability-heading">
+                        <span>PROBABILITY DISTRIBUTION</span>
+                        <span>0–9</span>
+                    </div>
+
+                    <div id="probabilityBars" class="probability-bars">
+                        <p class="helper-text">
+                            Prediction probabilities will appear here.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section laboratory" id="laboratory">
+
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow">02 / THE TECHNOLOGY</p>
+            <h2>Inside the neural network</h2>
+            <p>
+                DigitLens uses a Convolutional Neural Network (CNN)
+                trained to recognize handwritten digits.
+            </p>
+        </div>
+    </div>
+
+    <div class="training-grid">
+
+        <div class="panel training-panel">
+            <div class="panel-heading">
+                <span>MODEL ARCHITECTURE</span>
+                <span>CNN</span>
+            </div>
+
+            <div class="metric">
+                <p>Input</p>
+                <h3>28 × 28 pixels</h3>
+            </div>
+
+            <div class="metric">
+    <p>Convolutional layers</p>
+    <h3>32 → 64 filters</h3>
+</div>
+
+<div class="metric">
+    <p>Pooling layers</p>
+    <h3>2 × MaxPooling</h3>
+</div>
+
+<div class="metric">
+    <p>Dense layer</p>
+    <h3>128 neurons</h3>
+</div>
+
+<div class="metric">
+    <p>Output layer</p>
+    <h3>10 neurons · Softmax</h3>
+</div>
+
+            <div class="metric">
+                <p>Classification</p>
+                <h3>10 digit classes</h3>
+            </div>
+        </div>
+
+        <div class="panel metrics-panel">
+            <div class="panel-heading">
+                <span>TRAINING INFORMATION</span>
+                <span>COMPLETED</span>
+            </div>
+
+            <div class="metric">
+                <p>Training examples per epoch</p>
+                <h3>20,096</h3>
+            </div>
+
+            <div class="metric">
+                <p>Training epochs</p>
+                <h3>5</h3>
+            </div>
+
+            <div class="metric">
+                <p>Dataset</p>
+                <h3>MNIST</h3>
+            </div>
+            <div class="metric">
+                <p>Batch size</p>
+                <h3>128</h3>
+            </div>
+
+            <div class="metric">
+                <p>Optimizer</p>
+                <h3>Adam (0.001)</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <section class="section evaluation" id="evaluation">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / MODEL EVALUATION</p>
+                    <h2>Does the model actually work?</h2>
+                    <p>We measure performance instead of simply trusting predictions.</p>
+                </div>
+            </div>
+
+<div class="evaluation-grid">
+
+    <div class="panel evaluation-card">
+        <p>TEST ACCURACY</p>
+        <h3 id="testAccuracy">98.28%</h3>
+        <span>Predictions made correctly</span>
+    </div>
+
+    <div class="panel evaluation-card">
+        <p>PRECISION</p>
+        <h3 id="precisionMetric">98.30%</h3>
+        <span>Correctness of positive predictions</span>
+    </div>
+
+    <div class="panel evaluation-card">
+        <p>RECALL</p>
+        <h3 id="recallMetric">98.27%</h3>
+        <span>How many actual examples were found</span>
+    </div>
+
+</div>
+
+<div class="panel evaluation-chart">
+
+    <div class="panel-heading">
+        <span>ARCHITECTURE COMPARISON</span>
+        <span>MODEL EXPERIMENT</span>
+    </div>
+
+    <div class="metric">
+        <p>Dense Neural Network</p>
+        <h3>92.14%</h3>
+    </div>
+
+    <div class="metric">
+        <p>Convolutional Neural Network</p>
+        <h3>98.28%</h3>
+    </div>
+
+    <div class="metric">
+        <p>Accuracy improvement</p>
+        <h3>+6.14 percentage points</h3>
+    </div>
+
+    <p class="helper-text">
+        Both models were evaluated on the same MNIST test dataset.
+        The CNN achieved higher accuracy by learning spatial
+        features from handwritten digit images.
+    </p>
+
+</div>
+
+<div class="panel evaluation-chart">
+
+    <div class="panel-heading">
+        <span>MODEL PERFORMANCE</span>
+        <span>MNIST TEST SET</span>
+    </div>
+
+    <div id="confusionMatrix">
+        <h3>What do these results mean?</h3>
+
+        <p class="helper-text">
+            The model was evaluated using 10,000 images from the
+            MNIST test dataset. Accuracy measures the proportion
+            of correctly classified digits. Precision measures how
+            reliable its predictions are, while recall measures
+            how many actual digits it successfully identifies.
+        </p>
+
+        <p class="helper-text">
+            These results measure performance on MNIST images.
+            Your own handwriting may produce different results.
+        </p>
+    </div>
+
+</div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>DigitLens © 2026</p>
+        <p>Built to explore the science behind machine learning.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

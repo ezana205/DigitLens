@@ -1,0 +1,444 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #090b12;
+  --panel: #111521;
+  --panel-light: #171d2b;
+  --border: #252d40;
+  --text: #f1f4ff;
+  --muted: #8993aa;
+  --accent: #8b7cff;
+  --cyan: #51e1d1;
+  --green: #73e6a5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+nav {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9, 11, 18, 0.9);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+nav div:last-child {
+  display: flex;
+  gap: 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--cyan);
+}
+
+.hero {
+  padding: 100px 8% 80px;
+  max-width: 1100px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.05;
+  letter-spacing: -4px;
+  max-width: 800px;
+}
+
+.hero h1 span {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 570px;
+  margin-top: 25px;
+  font-size: 17px;
+}
+
+section {
+  padding: 75px 8%;
+  border-top: 1px solid var(--border);
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  letter-spacing: -1.5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.recognizer-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.panel h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.panel-description {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.canvas-container {
+  display: flex;
+  justify-content: center;
+  background: #202638;
+  border: 1px solid #39445c;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+#drawingCanvas {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 1;
+  background: #000;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: white;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #a195ff;
+  transform: translateY(-2px);
+}
+
+.primary-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.secondary-button {
+  background: var(--panel-light);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  border-color: var(--accent);
+}
+
+.result-number {
+  font-size: 100px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--cyan);
+  text-align: center;
+  margin: 20px 0 5px;
+}
+
+#predictionText,
+#confidenceText {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.probability-list {
+  margin-top: 25px;
+}
+
+.probability-row {
+  display: grid;
+  grid-template-columns: 20px 1fr 45px;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+}
+
+.probability-track {
+  height: 7px;
+  background: #252d40;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.probability-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.metric-card {
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.metric-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.metric-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 25px;
+  margin-top: 8px;
+  color: var(--cyan);
+}
+
+.progress-track {
+  height: 9px;
+  background: #252d40;
+  border-radius: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  transition: width 0.3s;
+}
+
+#trainingStatus,
+#progressText {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+#confusionMatrix {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+.matrix-cell {
+  background: var(--panel-light);
+  border-radius: 4px;
+  padding: 8px 2px;
+  text-align: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+
+footer {
+  padding: 30px 8%;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 750px) {
+  nav {
+    padding: 0 5%;
+  }
+
+  nav div:last-child {
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 5%;
+  }
+
+  section {
+    padding: 55px 5%;
+  }
+
+  .recognizer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+}
+
+/* =================================
+   PER-DIGIT RECALL VISUALIZATION
+================================= */
+
+#digitRecall {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.digit-recall-row {
+  display: grid;
+  grid-template-columns: 25px 1fr 55px;
+  align-items: center;
+  gap: 12px;
+}
+
+.digit-label,
+.recall-value {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+.recall-value {
+  text-align: right;
+}
+
+.recall-track {
+  height: 9px;
+  background: #252b3d;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.recall-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7965ff, #36d9e8);
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* =================================
+   CONFUSION MATRIX HEATMAP
+================================= */
+
+.matrix-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow: visible;
+  margin-top: 20px;
+}
+
+.confusion-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  text-align: center;
+  font-size: 12px;
+}
+
+.confusion-table th {
+  padding: 10px 3px;
+  color: #aeb8d0;
+  background: #202638;
+  border-radius: 5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.confusion-table td {
+  padding: 10px 2px;
+  color: white;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.confusion-table th:first-child {
+  width: 65px;
+  font-size: 10px;
+}
+
+.confusion-table td:hover {
+  transform: scale(1.08);
+  outline: 1px solid white;
+}
