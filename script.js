@@ -403,29 +403,70 @@ function createDigitModel() {
   return model;
 }
 
+
 async function loadSavedModel() {
   const status = document.getElementById("modelStatus");
-  status.textContent = "Loading trained model...";
+
+  status.textContent = "Downloading trained model...";
   predictButton.disabled = true;
 
   try {
+    // 1. Download the model architecture
+    const modelUrl = new URL(
+      "./model/digitlens-cnn.json",
+      window.location.href
+    );
+
+    const modelResponse = await fetch(modelUrl);
+
+    if (!modelResponse.ok) {
+      throw new Error("Could not download model JSON: " + modelResponse.status);
+    }
+
+    const modelJSON = await modelResponse.json();
+
+    // 2. Download the model weights
+    const weightPath = modelJSON.weightsManifest[0].paths[0];
+    const weightsUrl = new URL(weightPath, modelUrl);
+
+    status.textContent = "Downloading neural network weights...";
+
+    const weightsResponse = await fetch(weightsUrl);
+
+    if (!weightsResponse.ok) {
+      throw new Error("Could not download weights: " + weightsResponse.status);
+    }
+
+    const weightData = await weightsResponse.arrayBuffer();
+
+    // 3. Prepare the model for TensorFlow.js
+    const modelArtifacts = {
+      modelTopology: modelJSON.modelTopology,
+      format: modelJSON.format,
+      generatedBy: modelJSON.generatedBy,
+      convertedBy: modelJSON.convertedBy,
+      weightSpecs: modelJSON.weightsManifest[0].weights,
+      weightData: weightData
+    };
+
+    // 4. Load the CNN from downloaded data
     digitModel = await tf.loadLayersModel(
-      "./model/digitlens-cnn.json"
+      tf.io.fromMemory(modelArtifacts)
     );
 
     console.log("Saved CNN loaded successfully!");
 
-    status.textContent =
-      "Model ready.";
-
+    status.textContent = "Model ready.";
     predictButton.disabled = false;
 
   } catch (error) {
     console.error("Model loading failed:", error);
 
-    status.textContent =
-      "Model failed to load.";
+    status.textContent = "Model failed to load.";
   }
 }
+
+
+
 
 loadSavedModel();
