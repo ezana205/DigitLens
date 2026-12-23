@@ -430,7 +430,8 @@ async function loadSavedModel() {
     const weightsUrl = new URL(weightPath, modelUrl);
 
     status.textContent = "Downloading neural network weights...";
-
+console.log("WEIGHTS URL:", weightsUrl.href);
+status.textContent = "Requesting weights from: " + weightsUrl.href;
     const weightsResponse = await fetch(weightsUrl);
     status.textContent = "Weights response received. Reading file...";
 
