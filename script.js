@@ -440,6 +440,9 @@ status.textContent = "Requesting weights from: " + weightsUrl.href;
     }
 
     const weightData = await weightsResponse.arrayBuffer();
+    console.log("WEIGHTS SIZE:", weightData.byteLength);
+status.textContent =
+  `Weights downloaded: ${(weightData.byteLength / 1024 / 1024).toFixed(2)} MB. Initializing model...`;
     status.textContent =
   `Weights downloaded: ${(weightData.byteLength / 1024 / 1024).toFixed(2)} MB. Initializing model...`;
     // 3. Prepare the model for TensorFlow.js
