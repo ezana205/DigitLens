@@ -438,7 +438,8 @@ async function loadSavedModel() {
     }
 
     const weightData = await weightsResponse.arrayBuffer();
-
+    status.textContent =
+  `Weights downloaded: ${(weightData.byteLength / 1024 / 1024).toFixed(2)} MB. Initializing model...`;
     // 3. Prepare the model for TensorFlow.js
     const modelArtifacts = {
       modelTopology: modelJSON.modelTopology,
