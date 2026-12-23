@@ -439,7 +439,33 @@ status.textContent = "Requesting weights from: " + weightsUrl.href;
       throw new Error("Could not download weights: " + weightsResponse.status);
     }
 
-    const weightData = await weightsResponse.arrayBuffer();
+    const reader = weightsResponse.body.getReader();
+const chunks = [];
+let received = 0;
+
+while (true) {
+    const { done, value } = await reader.read();
+
+    if (done) break;
+
+    chunks.push(value);
+    received += value.length;
+
+    status.textContent =
+        `Downloading weights... ${(received / 1024 / 1024).toFixed(2)} MB`;
+}
+
+const weightData = new Uint8Array(received);
+
+let offset = 0;
+
+for (const chunk of chunks) {
+    weightData.set(chunk, offset);
+    offset += chunk.length;
+}
+
+status.textContent =
+    `Weights downloaded: ${(received / 1024 / 1024).toFixed(2)} MB. Initializing model...`;
     console.log("WEIGHTS SIZE:", weightData.byteLength);
 status.textContent =
   `Weights downloaded: ${(weightData.byteLength / 1024 / 1024).toFixed(2)} MB. Initializing model...`;
