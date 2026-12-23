@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DigitLens is an interactive handwritten digit recognition experiment powered by a Convolutional Neural Network.">
     <title>DigitLens | Machine Learning Lab</title>
 
     <link rel="stylesheet" href="style.css">
-
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
 </head>
 
@@ -55,8 +55,47 @@
                 </div>
 
                 <div class="model-status" id="modelStatus">
-                    Loading model...
+                    <span class="status-dot"></span>
+                    <span id="modelStatusText">Preparing AI model...</span>
                 </div>
+            </div>
+
+            <!-- MODEL LOADING EXPERIENCE -->
+            <div class="model-loading" id="modelLoading">
+
+                <div class="loading-header">
+                    <div>
+                        <p class="eyebrow">INITIALIZING NEURAL NETWORK</p>
+                        <h3 id="loadingTitle">Preparing DigitLens...</h3>
+                    </div>
+
+                    <span class="loading-spinner" id="loadingSpinner"></span>
+                </div>
+
+                <p id="loadingDescription">
+                    Loading the trained neural network so you can start recognizing digits.
+                </p>
+
+                <div class="loading-progress-track">
+                    <div
+                        class="loading-progress-bar"
+                        id="loadingProgressBar"
+                        style="width: 0%">
+                    </div>
+                </div>
+
+                <div class="loading-footer">
+                    <span id="loadingDetail">Preparing model files...</span>
+                    <span id="loadingPercentage">0%</span>
+                </div>
+
+                <div class="loading-tip">
+                    <span>💡</span>
+                    <p id="loadingTip">
+                        CNNs learn visual patterns such as curves, edges and lines to recognize handwritten digits.
+                    </p>
+                </div>
+
             </div>
 
             <div class="recognizer-grid">
@@ -68,10 +107,7 @@
                     </div>
 
                     <div class="canvas-container">
-                        <canvas id="drawingCanvas"
-                            width="280"
-                            height="280">
-                        </canvas>
+                        <canvas id="drawingCanvas" width="280" height="280"></canvas>
                     </div>
 
                     <div class="canvas-controls">
@@ -124,89 +160,90 @@
 
         <section class="section laboratory" id="laboratory">
 
-    <div class="section-heading">
-        <div>
-            <p class="eyebrow">02 / THE TECHNOLOGY</p>
-            <h2>Inside the neural network</h2>
-            <p>
-                DigitLens uses a Convolutional Neural Network (CNN)
-                trained to recognize handwritten digits.
-            </p>
-        </div>
-    </div>
-
-    <div class="training-grid">
-
-        <div class="panel training-panel">
-            <div class="panel-heading">
-                <span>MODEL ARCHITECTURE</span>
-                <span>CNN</span>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / THE TECHNOLOGY</p>
+                    <h2>Inside the neural network</h2>
+                    <p>
+                        DigitLens uses a Convolutional Neural Network (CNN)
+                        trained to recognize handwritten digits.
+                    </p>
+                </div>
             </div>
 
-            <div class="metric">
-                <p>Input</p>
-                <h3>28 × 28 pixels</h3>
+            <div class="training-grid">
+
+                <div class="panel training-panel">
+                    <div class="panel-heading">
+                        <span>MODEL ARCHITECTURE</span>
+                        <span>CNN</span>
+                    </div>
+
+                    <div class="metric">
+                        <p>Input</p>
+                        <h3>28 × 28 pixels</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Convolutional layers</p>
+                        <h3>32 → 64 filters</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Pooling layers</p>
+                        <h3>2 × MaxPooling</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Dense layer</p>
+                        <h3>128 neurons</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Output layer</p>
+                        <h3>10 neurons · Softmax</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Classification</p>
+                        <h3>10 digit classes</h3>
+                    </div>
+                </div>
+
+                <div class="panel metrics-panel">
+                    <div class="panel-heading">
+                        <span>TRAINING INFORMATION</span>
+                        <span>COMPLETED</span>
+                    </div>
+
+                    <div class="metric">
+                        <p>Training examples per epoch</p>
+                        <h3>20,096</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Training epochs</p>
+                        <h3>5</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Dataset</p>
+                        <h3>MNIST</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Batch size</p>
+                        <h3>128</h3>
+                    </div>
+
+                    <div class="metric">
+                        <p>Optimizer</p>
+                        <h3>Adam (0.001)</h3>
+                    </div>
+                </div>
+
             </div>
-
-            <div class="metric">
-    <p>Convolutional layers</p>
-    <h3>32 → 64 filters</h3>
-</div>
-
-<div class="metric">
-    <p>Pooling layers</p>
-    <h3>2 × MaxPooling</h3>
-</div>
-
-<div class="metric">
-    <p>Dense layer</p>
-    <h3>128 neurons</h3>
-</div>
-
-<div class="metric">
-    <p>Output layer</p>
-    <h3>10 neurons · Softmax</h3>
-</div>
-
-            <div class="metric">
-                <p>Classification</p>
-                <h3>10 digit classes</h3>
-            </div>
-        </div>
-
-        <div class="panel metrics-panel">
-            <div class="panel-heading">
-                <span>TRAINING INFORMATION</span>
-                <span>COMPLETED</span>
-            </div>
-
-            <div class="metric">
-                <p>Training examples per epoch</p>
-                <h3>20,096</h3>
-            </div>
-
-            <div class="metric">
-                <p>Training epochs</p>
-                <h3>5</h3>
-            </div>
-
-            <div class="metric">
-                <p>Dataset</p>
-                <h3>MNIST</h3>
-            </div>
-            <div class="metric">
-                <p>Batch size</p>
-                <h3>128</h3>
-            </div>
-
-            <div class="metric">
-                <p>Optimizer</p>
-                <h3>Adam (0.001)</h3>
-            </div>
-        </div>
-
-    </div>
-</section>
+        </section>
 
         <section class="section evaluation" id="evaluation">
 
@@ -218,83 +255,83 @@
                 </div>
             </div>
 
-<div class="evaluation-grid">
+            <div class="evaluation-grid">
 
-    <div class="panel evaluation-card">
-        <p>TEST ACCURACY</p>
-        <h3 id="testAccuracy">98.28%</h3>
-        <span>Predictions made correctly</span>
-    </div>
+                <div class="panel evaluation-card">
+                    <p>TEST ACCURACY</p>
+                    <h3 id="testAccuracy">98.28%</h3>
+                    <span>Predictions made correctly</span>
+                </div>
 
-    <div class="panel evaluation-card">
-        <p>PRECISION</p>
-        <h3 id="precisionMetric">98.30%</h3>
-        <span>Correctness of positive predictions</span>
-    </div>
+                <div class="panel evaluation-card">
+                    <p>PRECISION</p>
+                    <h3 id="precisionMetric">98.30%</h3>
+                    <span>Correctness of positive predictions</span>
+                </div>
 
-    <div class="panel evaluation-card">
-        <p>RECALL</p>
-        <h3 id="recallMetric">98.27%</h3>
-        <span>How many actual examples were found</span>
-    </div>
+                <div class="panel evaluation-card">
+                    <p>RECALL</p>
+                    <h3 id="recallMetric">98.27%</h3>
+                    <span>How many actual examples were found</span>
+                </div>
 
-</div>
+            </div>
 
-<div class="panel evaluation-chart">
+            <div class="panel evaluation-chart">
 
-    <div class="panel-heading">
-        <span>ARCHITECTURE COMPARISON</span>
-        <span>MODEL EXPERIMENT</span>
-    </div>
+                <div class="panel-heading">
+                    <span>ARCHITECTURE COMPARISON</span>
+                    <span>MODEL EXPERIMENT</span>
+                </div>
 
-    <div class="metric">
-        <p>Dense Neural Network</p>
-        <h3>92.14%</h3>
-    </div>
+                <div class="metric">
+                    <p>Dense Neural Network</p>
+                    <h3>92.14%</h3>
+                </div>
 
-    <div class="metric">
-        <p>Convolutional Neural Network</p>
-        <h3>98.28%</h3>
-    </div>
+                <div class="metric">
+                    <p>Convolutional Neural Network</p>
+                    <h3>98.28%</h3>
+                </div>
 
-    <div class="metric">
-        <p>Accuracy improvement</p>
-        <h3>+6.14 percentage points</h3>
-    </div>
+                <div class="metric">
+                    <p>Accuracy improvement</p>
+                    <h3>+6.14 percentage points</h3>
+                </div>
 
-    <p class="helper-text">
-        Both models were evaluated on the same MNIST test dataset.
-        The CNN achieved higher accuracy by learning spatial
-        features from handwritten digit images.
-    </p>
+                <p class="helper-text">
+                    Both models were evaluated on the same MNIST test dataset.
+                    The CNN achieved higher accuracy by learning spatial
+                    features from handwritten digit images.
+                </p>
 
-</div>
+            </div>
 
-<div class="panel evaluation-chart">
+            <div class="panel evaluation-chart">
 
-    <div class="panel-heading">
-        <span>MODEL PERFORMANCE</span>
-        <span>MNIST TEST SET</span>
-    </div>
+                <div class="panel-heading">
+                    <span>MODEL PERFORMANCE</span>
+                    <span>MNIST TEST SET</span>
+                </div>
 
-    <div id="confusionMatrix">
-        <h3>What do these results mean?</h3>
+                <div id="confusionMatrix">
+                    <h3>What do these results mean?</h3>
 
-        <p class="helper-text">
-            The model was evaluated using 10,000 images from the
-            MNIST test dataset. Accuracy measures the proportion
-            of correctly classified digits. Precision measures how
-            reliable its predictions are, while recall measures
-            how many actual digits it successfully identifies.
-        </p>
+                    <p class="helper-text">
+                        The model was evaluated using 10,000 images from the
+                        MNIST test dataset. Accuracy measures the proportion
+                        of correctly classified digits. Precision measures how
+                        reliable its predictions are, while recall measures
+                        how many actual digits it successfully identifies.
+                    </p>
 
-        <p class="helper-text">
-            These results measure performance on MNIST images.
-            Your own handwriting may produce different results.
-        </p>
-    </div>
+                    <p class="helper-text">
+                        These results measure performance on MNIST images.
+                        Your own handwriting may produce different results.
+                    </p>
+                </div>
 
-</div>
+            </div>
 
         </section>
 
