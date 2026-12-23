@@ -440,6 +440,7 @@ status.textContent = "Requesting weights from: " + weightsUrl.href;
     }
 
     const reader = weightsResponse.body.getReader();
+    status.textContent = "STREAMING READER STARTED";
 const chunks = [];
 let received = 0;
 
